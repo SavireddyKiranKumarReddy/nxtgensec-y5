@@ -1,7 +1,18 @@
 "use client"
 
 import Image from "next/image"
-import { Mail, Phone, ArrowUp, Linkedin, Twitter, Github, Globe } from "lucide-react"
+import {
+  Mail,
+  ArrowUp,
+  Linkedin,
+  Twitter,
+  Github,
+  Globe,
+  Youtube,
+  Instagram,
+  MessageCircle,
+  MessageSquare,
+} from "lucide-react"
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -37,13 +48,6 @@ const Footer = () => {
       { label: "Whitepapers", href: "#" },
       { label: "Community Forum", href: "#" },
     ],
-    support: [
-      { label: "Contact Us", action: () => scrollToSection("contact") },
-      { label: "Help Center", href: "#" },
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Service", href: "#" },
-      { label: "Cookie Policy", href: "#" },
-    ],
   }
 
   const socialLinks = [
@@ -53,7 +57,11 @@ const Footer = () => {
       label: "LinkedIn",
       color: "hover:text-blue-400",
     },
-    { icon: Twitter, href: "https://x.com/NxtgenSec", label: "Twitter", color: "hover:text-cyan-400" },
+    { icon: Twitter, href: "https://x.com/NxtgenSec", label: "X (Twitter)", color: "hover:text-cyan-400" },
+    { icon: Instagram, href: "https://instagram.com/nxtgensec", label: "Instagram", color: "hover:text-pink-400" },
+    { icon: Youtube, href: "https://youtube.com/@NxtGenSec", label: "YouTube", color: "hover:text-red-400" },
+    { icon: MessageCircle, href: "https://t.me/nxtgensec", label: "Telegram", color: "hover:text-blue-500" },
+    { icon: MessageSquare, href: "#", label: "WhatsApp Channel", color: "hover:text-green-500" },
     { icon: Github, href: "https://github.com/nxtgensec", label: "GitHub", color: "hover:text-gray-300" },
     { icon: Globe, href: "https://nxtgensec.org", label: "Website", color: "hover:text-green-400" },
   ]
@@ -94,14 +102,10 @@ const Footer = () => {
                   <Mail className="w-4 h-4 text-blue-400" />
                   <span className="text-sm">demonxtgensec@gmail.com</span>
                 </div>
-                <div className="flex items-center space-x-3 text-gray-300">
-                  <Phone className="w-4 h-4 text-green-400" />
-                  <span className="text-sm">+1 (555) 123-4567</span>
-                </div>
               </div>
 
               {/* Social Links */}
-              <div className="flex space-x-4">
+              <div className="flex flex-wrap gap-2 justify-start">
                 {socialLinks.map((social) => {
                   const Icon = social.icon
                   return (
@@ -113,7 +117,7 @@ const Footer = () => {
                       className={`p-2 rounded-lg bg-gray-800 border border-gray-700 text-gray-400 ${social.color} transition-all duration-300 hover:scale-110`}
                       aria-label={social.label}
                     >
-                      <Icon className="w-5 h-5" />
+                      <Icon className="w-4 h-4" />
                     </a>
                   )
                 })}
@@ -122,10 +126,10 @@ const Footer = () => {
 
             {/* Footer Links */}
             <div className="lg:col-span-3">
-              <div className="grid md:grid-cols-4 gap-8">
-                {/* Company */}
+              <div className="grid md:grid-cols-3 gap-8">
+                {/* Quick Links */}
                 <div>
-                  <h4 className="text-lg font-bold text-white mb-4">Company</h4>
+                  <h4 className="text-lg font-bold text-white mb-4">Quick Links</h4>
                   <ul className="space-y-2">
                     {footerLinks.company.map((link) => (
                       <li key={link.label}>
@@ -178,29 +182,6 @@ const Footer = () => {
                         <a href={link.href} className="text-gray-400 hover:text-white transition-colors text-sm">
                           {link.label}
                         </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Support */}
-                <div>
-                  <h4 className="text-lg font-bold text-white mb-4">Support</h4>
-                  <ul className="space-y-2">
-                    {footerLinks.support.map((link) => (
-                      <li key={link.label}>
-                        {link.action ? (
-                          <button
-                            onClick={link.action}
-                            className="text-gray-400 hover:text-white transition-colors text-sm"
-                          >
-                            {link.label}
-                          </button>
-                        ) : (
-                          <a href={link.href} className="text-gray-400 hover:text-white transition-colors text-sm">
-                            {link.label}
-                          </a>
-                        )}
                       </li>
                     ))}
                   </ul>

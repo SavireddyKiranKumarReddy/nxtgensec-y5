@@ -1,14 +1,37 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Zap, Users, Code, Brain, Building } from "lucide-react"
+import { createClient } from "@/lib/supabase/client"
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false)
+  const [user, setUser] = useState<any>(null)
+  const router = useRouter()
+  const supabase = createClient()
 
   useEffect(() => {
     setIsVisible(true)
+
+    // Get current user
+    const getUser = async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
+      setUser(user)
+    }
+    getUser()
+
+    // Listen for auth changes
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      setUser(session?.user ?? null)
+    })
+
+    return () => subscription.unsubscribe()
   }, [])
 
   const scrollToSection = (sectionId: string) => {
@@ -18,11 +41,20 @@ const HeroSection = () => {
     }
   }
 
+  const handleStartLearning = () => {
+    if (user) {
+      router.push("/dashboard?tab=courses")
+    } else {
+      router.push("/auth/login?redirect=courses")
+    }
+  }
+
   const pillars = [
     {
       icon: Code,
       title: "Innovation & Tools",
-      description: "Building next-gen solutions with AI, blockchain, IoT, and quantum technologies",
+      description:
+        "Developing revolutionary AI systems, quantum solutions, blockchain platforms, and next-gen automation tools",
       color: "text-blue-400",
       bgColor: "bg-blue-400/10",
       borderColor: "border-blue-400/20",
@@ -30,7 +62,8 @@ const HeroSection = () => {
     {
       icon: Building,
       title: "Business Transformation",
-      description: "Upgrading outdated systems to modern, secure, and efficient solutions",
+      description:
+        "Revolutionizing enterprises with AI-driven processes, smart automation, and future-ready infrastructure",
       color: "text-green-400",
       bgColor: "bg-green-400/10",
       borderColor: "border-green-400/20",
@@ -38,7 +71,7 @@ const HeroSection = () => {
     {
       icon: Users,
       title: "Talent Development",
-      description: "Training, internships, and certifications for the next generation of tech professionals",
+      description: "Cultivating next-gen tech experts in AI, quantum computing, blockchain, and emerging technologies",
       color: "text-orange-400",
       bgColor: "bg-orange-400/10",
       borderColor: "border-orange-400/20",
@@ -62,18 +95,24 @@ const HeroSection = () => {
           >
             <div className="flex items-center justify-center mb-6">
               <h1 className="text-5xl md:text-7xl font-bold">
-                <span className="gradient-text">NxtGen</span>
-                <span className="text-white">Sec</span>
+                <span className="text-orange-400">Nxt</span>
+                <span className="text-green-400">Gen</span>
+                <span className="text-blue-400">Sec</span>
               </h1>
             </div>
 
+            <div className="mb-6">
+              <p className="text-2xl md:text-3xl font-semibold text-white mb-2">Securing Digital Assets</p>
+            </div>
+
             <h2 className="text-xl md:text-2xl text-gray-300 mb-4 font-medium">
-              Next-Generation Technology & Security Solutions
+              Next-Generation Technology & Innovation Hub
             </h2>
 
             <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-3xl mx-auto leading-relaxed">
-              Leading innovation in cybersecurity, AI, blockchain, and business transformation. We build cutting-edge
-              tools, modernize businesses, and develop the next generation of tech talent.
+              Pioneering the future of technology through AI, blockchain, quantum computing, and advanced automation. We
+              create revolutionary solutions, transform businesses, and develop tomorrow's tech leaders - with security
+              woven into everything we do.
             </p>
 
             {/* CTA Buttons */}
@@ -87,12 +126,12 @@ const HeroSection = () => {
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
               <Button
-                onClick={() => scrollToSection("courses")}
+                onClick={handleStartLearning}
                 variant="outline"
                 size="lg"
-                className="border-green-500 text-green-400 hover:bg-green-500 hover:text-white px-8 py-3 text-lg font-semibold transition-all duration-300 hover:scale-105"
+                className="border-green-500 text-green-400 hover:bg-green-500 hover:text-white px-8 py-3 text-lg font-semibold transition-all duration-300 hover:scale-105 bg-transparent"
               >
-                Start Learning
+                {user ? "Go to Dashboard" : "Start Learning"}
                 <Brain className="ml-2 w-5 h-5" />
               </Button>
             </div>
@@ -106,30 +145,30 @@ const HeroSection = () => {
               Our <span className="gradient-text-orange">Three Pillars</span>
             </h3>
 
-            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {pillars.map((pillar, index) => {
                 const Icon = pillar.icon
                 return (
                   <div
                     key={pillar.title}
-                    className={`nxtgen-card p-8 rounded-xl ${pillar.bgColor} ${pillar.borderColor} border backdrop-blur-sm transition-all duration-500 delay-${index * 100}`}
+                    className={`nxtgen-card p-6 rounded-xl ${pillar.bgColor} ${pillar.borderColor} border backdrop-blur-sm transition-all duration-500 delay-${index * 100}`}
                   >
                     <div className="flex flex-col items-center text-center h-full">
-                      <div className={`p-4 rounded-full ${pillar.bgColor} mb-6 relative`}>
-                        <Icon className={`w-8 h-8 ${pillar.color}`} />
+                      <div className={`p-3 rounded-full ${pillar.bgColor} mb-4 relative`}>
+                        <Icon className={`w-6 h-6 ${pillar.color}`} />
                         <div className={`absolute inset-0 rounded-full ${pillar.bgColor} rotate-slow opacity-20`}></div>
                       </div>
 
-                      <h4 className={`text-xl font-bold ${pillar.color} mb-4`}>{pillar.title}</h4>
+                      <h4 className={`text-lg font-bold ${pillar.color} mb-3`}>{pillar.title}</h4>
 
-                      <p className="text-gray-300 leading-relaxed flex-grow">{pillar.description}</p>
+                      <p className="text-gray-300 text-sm leading-relaxed flex-grow">{pillar.description}</p>
 
                       {/* Rotating element at bottom */}
-                      <div className="mt-6">
+                      <div className="mt-4">
                         <div
-                          className={`w-8 h-8 rounded-full ${pillar.bgColor} border-2 ${pillar.borderColor} rotate-slow flex items-center justify-center`}
+                          className={`w-6 h-6 rounded-full ${pillar.bgColor} border-2 ${pillar.borderColor} rotate-slow flex items-center justify-center`}
                         >
-                          <Zap className={`w-4 h-4 ${pillar.color}`} />
+                          <Zap className={`w-3 h-3 ${pillar.color}`} />
                         </div>
                       </div>
                     </div>

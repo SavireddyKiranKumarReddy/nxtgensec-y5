@@ -61,24 +61,28 @@ const AboutSection = () => {
 
   const timeline = [
     {
-      year: "2020",
+      year: "Sep 2024",
       title: "Foundation",
-      description: "Started as a cybersecurity training platform focused on ethical hacking and security fundamentals",
+      description:
+        "NxtGenSec launched on September 8th as a next-generation technology hub, with cybersecurity as our initial focus area while planning broader tech innovations",
     },
     {
-      year: "2022",
+      year: "Oct 2024",
       title: "Expansion",
-      description: "Launched internship programs and began developing practical cybersecurity tools",
+      description:
+        "Rapidly expanded into AI development, blockchain solutions, and quantum computing research while building our core team and infrastructure",
     },
     {
-      year: "2023",
-      title: "Innovation",
-      description: "Expanded into AI, blockchain, and IoT solutions while maintaining our security expertise",
+      year: "Nov 2024",
+      title: "Innovation Surge",
+      description:
+        "Launched multiple breakthrough projects in AI automation, smart contracts, and advanced analytics - establishing our reputation as tech pioneers",
     },
     {
-      year: "2024",
-      title: "Transformation",
-      description: "Evolved into a comprehensive next-generation technology company serving businesses globally",
+      year: "Aug 2025",
+      title: "Social Media Launch",
+      description:
+        "Became active across all major social platforms just one week ago, sharing our innovations and connecting with the global tech community",
     },
   ]
 
@@ -101,8 +105,9 @@ const AboutSection = () => {
             About <span className="gradient-text">NxtGenSec</span>
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-            We're not just a cybersecurity company. We're pioneers in next-generation technology, transforming
-            businesses and developing the talent that will shape tomorrow's digital landscape.
+            We're pioneers of next-generation technology - from AI and quantum computing to blockchain and automation.
+            While cybersecurity remains important, it's just one piece of our comprehensive innovation ecosystem that's
+            transforming how businesses operate in the digital age.
           </p>
         </div>
 
@@ -121,8 +126,8 @@ const AboutSection = () => {
               </div>
               <h3 className="text-2xl font-bold text-blue-400 mb-4">Our Mission</h3>
               <p className="text-gray-300 leading-relaxed flex-grow">
-                To accelerate the adoption of next-generation technologies while ensuring security, innovation, and
-                sustainable growth for businesses and individuals worldwide.
+                To accelerate humanity's technological evolution through groundbreaking AI, quantum solutions, and
+                intelligent automation - creating a secure, innovative, and sustainable digital future for all.
               </p>
               <div className="mt-6">
                 <div className="w-8 h-8 rounded-full bg-blue-400/10 border-2 border-blue-400/20 rotate-slow flex items-center justify-center">
@@ -141,8 +146,8 @@ const AboutSection = () => {
               </div>
               <h3 className="text-2xl font-bold text-green-400 mb-4">Our Vision</h3>
               <p className="text-gray-300 leading-relaxed flex-grow">
-                A world where cutting-edge technology is accessible, secure, and transformative - empowering every
-                organization to thrive in the digital age with confidence and innovation.
+                A world where revolutionary technology is accessible to everyone - where AI, quantum computing, and
+                smart automation empower every organization to achieve unprecedented innovation and growth.
               </p>
               <div className="mt-6">
                 <div className="w-8 h-8 rounded-full bg-green-400/10 border-2 border-green-400/20 rotate-slow flex items-center justify-center">
@@ -161,8 +166,9 @@ const AboutSection = () => {
               </div>
               <h3 className="text-2xl font-bold text-orange-400 mb-4">Our Values</h3>
               <p className="text-gray-300 leading-relaxed flex-grow">
-                Innovation, Security, Excellence, and Impact drive everything we do. These core principles guide our
-                approach to technology, business transformation, and talent development.
+                Innovation, Security, Excellence, and Impact drive our mission to pioneer next-generation technologies.
+                These principles guide our development of AI systems, quantum solutions, and transformative business
+                tools.
               </p>
               <div className="mt-6">
                 <div className="w-8 h-8 rounded-full bg-orange-400/10 border-2 border-orange-400/20 rotate-slow flex items-center justify-center">

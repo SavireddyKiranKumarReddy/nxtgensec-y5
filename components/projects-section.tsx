@@ -1,21 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
-import { Button } from "@/components/ui/button"
-import {
-  Brain,
-  Shield,
-  Target,
-  Users,
-  Lightbulb,
-  Zap,
-  CheckCircle,
-  ArrowRight,
-  Code,
-  Database,
-  Network,
-  Lock,
-} from "lucide-react"
+import { Brain, Shield, Target, Users, Lightbulb, Zap, CheckCircle, Code, Database, Network, Lock } from "lucide-react"
 
 const ProjectsSection = () => {
   const [isVisible, setIsVisible] = useState(false)
@@ -273,26 +259,6 @@ const ProjectsSection = () => {
               )
             })}
           </div>
-        </div>
-
-        {/* Call to Action */}
-        <div
-          className={`text-center transition-all duration-1000 delay-800 ${
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-          }`}
-        >
-          <h3 className="text-2xl font-bold text-white mb-4">Ready to Innovate Together?</h3>
-          <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
-            Let's discuss how our unique approach can solve your specific challenges and drive your organization
-            forward.
-          </p>
-          <Button
-            size="lg"
-            className="bg-gradient-to-r from-blue-600 to-green-600 hover:from-blue-700 hover:to-green-700 text-white px-8 py-3 text-lg font-semibold transition-all duration-300 hover:scale-105"
-          >
-            Start a Conversation
-            <ArrowRight className="ml-2 w-5 h-5" />
-          </Button>
         </div>
       </div>
     </section>

@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button"
 import {
   Users,
   Briefcase,
-  Clock,
   CheckCircle,
   ArrowRight,
   Award,
@@ -204,61 +203,57 @@ const InternshipsSection = () => {
           >
             <div className="text-center mb-8">
               <h3 className="text-2xl font-bold text-green-400 mb-4">Training-to-Employment Programs</h3>
-              <p className="text-gray-300 max-w-2xl mx-auto">
-                Complete our courses first, then join our comprehensive training programs that guarantee job placement.
+              <p className="text-gray-300 max-w-xl mx-auto text-sm">
+                Complete our courses first, then join our training programs.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8 mb-12">
+            <div className="grid md:grid-cols-3 gap-6 mb-12">
               {fresherPrograms.map((program, index) => {
                 const Icon = program.icon
                 return (
                   <div
                     key={program.id}
-                    className={`nxtgen-card rounded-xl ${program.bgColor} ${program.borderColor} border backdrop-blur-sm p-6`}
+                    className={`nxtgen-card rounded-xl ${program.bgColor} ${program.borderColor} border backdrop-blur-sm p-4`}
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
                     <div className="flex flex-col h-full">
-                      <div className="flex items-center justify-between mb-4">
-                        <div className={`p-3 rounded-lg ${program.bgColor}`}>
-                          <Icon className={`w-6 h-6 ${program.color}`} />
+                      <div className="flex items-center justify-between mb-3">
+                        <div className={`p-2 rounded-lg ${program.bgColor}`}>
+                          <Icon className={`w-5 h-5 ${program.color}`} />
                         </div>
                         <div className="text-right">
-                          <div className="text-sm text-gray-400">{program.department}</div>
+                          <div className="text-xs text-gray-400">{program.department}</div>
                         </div>
                       </div>
 
-                      <h3 className={`text-xl font-bold ${program.color} mb-3`}>{program.title}</h3>
+                      <h3 className={`text-lg font-bold ${program.color} mb-2`}>{program.title}</h3>
 
-                      <div className="grid grid-cols-1 gap-2 mb-4 text-sm text-gray-300">
+                      <div className="grid grid-cols-1 gap-1 mb-3 text-xs text-gray-300">
                         <div className="flex items-center space-x-2">
-                          <Clock size={14} />
-                          <span>{program.duration}</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Briefcase size={14} />
+                          <Briefcase size={12} />
                           <span>{program.type}</span>
                         </div>
                       </div>
 
-                      <div className="mb-4">
-                        <h4 className="text-sm font-semibold text-gray-200 mb-2">Prerequisites:</h4>
+                      <div className="mb-3">
+                        <h4 className="text-xs font-semibold text-gray-200 mb-1">Prerequisites:</h4>
                         <div className="space-y-1">
-                          {program.requirements.map((req) => (
-                            <div key={req} className="flex items-center space-x-2 text-sm text-gray-300">
-                              <CheckCircle size={12} className="text-green-400" />
+                          {program.requirements.slice(0, 2).map((req) => (
+                            <div key={req} className="flex items-center space-x-2 text-xs text-gray-300">
+                              <CheckCircle size={10} className="text-green-400" />
                               <span>{req}</span>
                             </div>
                           ))}
                         </div>
                       </div>
 
-                      <div className="mb-6 flex-grow">
-                        <h4 className="text-sm font-semibold text-gray-200 mb-2">Program Benefits:</h4>
+                      <div className="mb-4 flex-grow">
+                        <h4 className="text-xs font-semibold text-gray-200 mb-1">Benefits:</h4>
                         <div className="space-y-1">
-                          {program.benefits.map((benefit) => (
-                            <div key={benefit} className="flex items-center space-x-2 text-sm text-gray-300">
-                              <Star size={12} className="text-orange-400" />
+                          {program.benefits.slice(0, 2).map((benefit) => (
+                            <div key={benefit} className="flex items-center space-x-2 text-xs text-gray-300">
+                              <Star size={10} className="text-orange-400" />
                               <span>{benefit}</span>
                             </div>
                           ))}
@@ -275,9 +270,9 @@ const InternshipsSection = () => {
                         </Button>
 
                         <div
-                          className={`w-8 h-8 rounded-full ${program.bgColor} border-2 ${program.borderColor} rotate-slow flex items-center justify-center`}
+                          className={`w-6 h-6 rounded-full ${program.bgColor} border-2 ${program.borderColor} rotate-slow flex items-center justify-center`}
                         >
-                          <Zap className={`w-4 h-4 ${program.color}`} />
+                          <Zap className={`w-3 h-3 ${program.color}`} />
                         </div>
                       </div>
                     </div>
@@ -296,61 +291,57 @@ const InternshipsSection = () => {
           >
             <div className="text-center mb-8">
               <h3 className="text-2xl font-bold text-blue-400 mb-4">Professional Opportunities</h3>
-              <p className="text-gray-300 max-w-2xl mx-auto">
-                Submit your resume and CV. We'll review your experience and get back to you with suitable opportunities.
+              <p className="text-gray-300 max-w-lg mx-auto text-sm">
+                Submit your resume and CV. We'll review and contact you.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8 mb-12">
+            <div className="grid md:grid-cols-2 gap-6 mb-12">
               {experiencedPrograms.map((program, index) => {
                 const Icon = program.icon
                 return (
                   <div
                     key={program.id}
-                    className={`nxtgen-card rounded-xl ${program.bgColor} ${program.borderColor} border backdrop-blur-sm p-6`}
+                    className={`nxtgen-card rounded-xl ${program.bgColor} ${program.borderColor} border backdrop-blur-sm p-4`}
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
                     <div className="flex flex-col h-full">
-                      <div className="flex items-center justify-between mb-4">
-                        <div className={`p-3 rounded-lg ${program.bgColor}`}>
-                          <Icon className={`w-6 h-6 ${program.color}`} />
+                      <div className="flex items-center justify-between mb-3">
+                        <div className={`p-2 rounded-lg ${program.bgColor}`}>
+                          <Icon className={`w-5 h-5 ${program.color}`} />
                         </div>
                         <div className="text-right">
-                          <div className="text-sm text-gray-400">{program.department}</div>
+                          <div className="text-xs text-gray-400">{program.department}</div>
                         </div>
                       </div>
 
-                      <h3 className={`text-xl font-bold ${program.color} mb-3`}>{program.title}</h3>
+                      <h3 className={`text-lg font-bold ${program.color} mb-2`}>{program.title}</h3>
 
-                      <div className="grid grid-cols-1 gap-2 mb-4 text-sm text-gray-300">
+                      <div className="grid grid-cols-1 gap-1 mb-3 text-xs text-gray-300">
                         <div className="flex items-center space-x-2">
-                          <Clock size={14} />
-                          <span>{program.duration}</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <Briefcase size={14} />
+                          <Briefcase size={12} />
                           <span>{program.type}</span>
                         </div>
                       </div>
 
-                      <div className="mb-4">
-                        <h4 className="text-sm font-semibold text-gray-200 mb-2">Requirements:</h4>
+                      <div className="mb-3">
+                        <h4 className="text-xs font-semibold text-gray-200 mb-1">Requirements:</h4>
                         <div className="space-y-1">
-                          {program.requirements.map((req) => (
-                            <div key={req} className="flex items-center space-x-2 text-sm text-gray-300">
-                              <CheckCircle size={12} className="text-green-400" />
+                          {program.requirements.slice(0, 2).map((req) => (
+                            <div key={req} className="flex items-center space-x-2 text-xs text-gray-300">
+                              <CheckCircle size={10} className="text-green-400" />
                               <span>{req}</span>
                             </div>
                           ))}
                         </div>
                       </div>
 
-                      <div className="mb-6 flex-grow">
-                        <h4 className="text-sm font-semibold text-gray-200 mb-2">Benefits:</h4>
+                      <div className="mb-4 flex-grow">
+                        <h4 className="text-xs font-semibold text-gray-200 mb-1">Benefits:</h4>
                         <div className="space-y-1">
-                          {program.benefits.map((benefit) => (
-                            <div key={benefit} className="flex items-center space-x-2 text-sm text-gray-300">
-                              <Star size={12} className="text-orange-400" />
+                          {program.benefits.slice(0, 2).map((benefit) => (
+                            <div key={benefit} className="flex items-center space-x-2 text-xs text-gray-300">
+                              <Star size={10} className="text-orange-400" />
                               <span>{benefit}</span>
                             </div>
                           ))}
@@ -363,13 +354,13 @@ const InternshipsSection = () => {
                           className={`${program.color.replace("text-", "bg-").replace("400", "600")} hover:${program.color.replace("text-", "bg-").replace("400", "700")} text-white`}
                         >
                           Submit Resume
-                          <Upload size={14} className="ml-1" />
+                          <Upload size={12} className="ml-1" />
                         </Button>
 
                         <div
-                          className={`w-8 h-8 rounded-full ${program.bgColor} border-2 ${program.borderColor} rotate-slow flex items-center justify-center`}
+                          className={`w-6 h-6 rounded-full ${program.bgColor} border-2 ${program.borderColor} rotate-slow flex items-center justify-center`}
                         >
-                          <Zap className={`w-4 h-4 ${program.color}`} />
+                          <Zap className={`w-3 h-3 ${program.color}`} />
                         </div>
                       </div>
                     </div>

@@ -193,8 +193,8 @@ html {
 }
 
 .nxtgen-card:hover {
-  transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 25px 50px rgba(59, 130, 246, 0.15);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
   border-color: var(--nxtgen-blue);
 }
 
@@ -406,7 +406,7 @@ button:hover::before {
 /* Mobile Optimizations */
 @media (max-width: 768px) {
   .nxtgen-card:hover {
-    transform: translateY(-4px) scale(1.01);
+    transform: translateY(-3px) scale(1.01);
   }
 
   /* Removed cursor: auto override since we're using default cursor now */
