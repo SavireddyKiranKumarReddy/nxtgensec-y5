@@ -43,9 +43,9 @@ const HeroSection = () => {
 
   const handleStartLearning = () => {
     if (user) {
-      router.push("/dashboard?tab=courses")
+      router.push("/learning")
     } else {
-      router.push("/auth/login?redirect=courses")
+      router.push("/auth/login?redirect=learning")
     }
   }
 
