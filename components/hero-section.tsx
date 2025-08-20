@@ -1,51 +1,20 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Zap, Users, Code, Brain, Building } from "lucide-react"
-import { createClient } from "@/lib/supabase/client"
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false)
-  const [user, setUser] = useState<any>(null)
-  const router = useRouter()
-  const supabase = createClient()
 
   useEffect(() => {
     setIsVisible(true)
-
-    // Get current user
-    const getUser = async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
-      setUser(user)
-    }
-    getUser()
-
-    // Listen for auth changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user ?? null)
-    })
-
-    return () => subscription.unsubscribe()
   }, [])
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId)
     if (element) {
       element.scrollIntoView({ behavior: "smooth" })
-    }
-  }
-
-  const handleStartLearning = () => {
-    if (user) {
-      router.push("/learning")
-    } else {
-      router.push("/auth/login?redirect=learning")
     }
   }
 
@@ -126,12 +95,12 @@ const HeroSection = () => {
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
               <Button
-                onClick={handleStartLearning}
+                onClick={() => scrollToSection("courses")}
                 variant="outline"
                 size="lg"
-                className="border-green-500 text-green-400 hover:bg-green-500 hover:text-white px-8 py-3 text-lg font-semibold transition-all duration-300 hover:scale-105 bg-transparent"
+                className="border-green-500 text-green-400 hover:bg-green-500 hover:text-white px-8 py-3 text-lg font-semibold transition-all duration-300 hover:scale-105"
               >
-                {user ? "Go to Dashboard" : "Start Learning"}
+                Start Learning
                 <Brain className="ml-2 w-5 h-5" />
               </Button>
             </div>

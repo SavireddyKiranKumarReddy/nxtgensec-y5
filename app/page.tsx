@@ -2,8 +2,8 @@ import Navigation from "@/components/navigation"
 import HeroSection from "@/components/hero-section"
 import AboutSection from "@/components/about-section"
 import ProjectsSection from "@/components/projects-section"
-import CoursesStaticSection from "@/components/courses-section-static"
-import InternshipsStaticSection from "@/components/internships-section-static"
+import CoursesSection from "@/components/courses-section"
+import InternshipsSection from "@/components/internships-section"
 import Footer from "@/components/footer"
 import CustomCursor from "@/components/custom-cursor"
 import ScrollAnimations from "@/components/scroll-animations"
@@ -31,11 +31,11 @@ export default function Home() {
       </section>
 
       <section id="courses">
-        <CoursesStaticSection />
+        <CoursesSection />
       </section>
 
       <section id="internships">
-        <InternshipsStaticSection />
+        <InternshipsSection />
       </section>
 
       <Footer />
